@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"mappings": {
+		"wp-content/plugins/a11y-block-checker": "."
+	},
+	"lifecycleScripts": {
+		"afterStart": "wp-env run cli wp plugin activate a11y-block-checker"
+	}
+}
