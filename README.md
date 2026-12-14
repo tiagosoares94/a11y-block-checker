@@ -2,7 +2,13 @@
 
 Real-time accessibility feedback inside the block editor: catch missing alt text, broken heading structure and vague links before you hit Publish.
 
-> **Status:** early development. The rule engine and the first two rules are in place. The editor sidebar is next.
+> **Status:** early development. The editor sidebar and the first two rules are in place. More rules are next.
+
+## How it works
+
+Open the **Accessibility** sidebar in the editor to see every issue in the post, grouped into errors and warnings. The list updates as you edit, and choosing an issue selects its block.
+
+Requires WordPress 7.1 or later, the first version where images can be marked as decorative.
 
 ## Rules
 
@@ -52,6 +58,7 @@ npm run env start   # WordPress at http://localhost:8888 (admin / password)
 | `npm start`         | Rebuild on change          |
 | `npm run test:unit` | Vitest                     |
 | `npm run lint:js`   | ESLint                     |
+| `npm run test:e2e`  | Playwright, against wp-env |
 | `composer lint`     | WordPress Coding Standards |
 
 ## License

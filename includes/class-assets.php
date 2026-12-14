@@ -10,7 +10,7 @@ namespace A11yBlockChecker;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Loads the compiled editor script.
+ * Loads the compiled editor script and styles.
  */
 class Assets {
 
@@ -27,6 +27,13 @@ class Assets {
 	 * Enqueues the editor script with the dependencies generated at build time.
 	 */
 	public function enqueue_editor_assets(): void {
+		$screen = get_current_screen();
+
+		// The hook also fires in the widgets editor, which does not support wp-editor.
+		if ( ! $screen || ! in_array( $screen->base, array( 'post', 'site-editor' ), true ) ) {
+			return;
+		}
+
 		$asset_file = plugin_dir_path( PLUGIN_FILE ) . 'build/index.asset.php';
 
 		// The build folder is not versioned, so it is missing on a fresh clone.
@@ -49,5 +56,13 @@ class Assets {
 			'a11y-block-checker',
 			plugin_dir_path( PLUGIN_FILE ) . 'languages'
 		);
+
+		wp_enqueue_style(
+			self::HANDLE,
+			plugins_url( 'build/index.css', PLUGIN_FILE ),
+			array( 'wp-components' ),
+			$asset['version']
+		);
+		wp_style_add_data( self::HANDLE, 'rtl', 'replace' );
 	}
 }

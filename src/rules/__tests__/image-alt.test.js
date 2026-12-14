@@ -25,9 +25,9 @@ describe( 'imageAlt', () => {
 	} );
 
 	it( 'accepts an image marked as decorative', () => {
-		expect(
-			imageAlt( image( { alt: '', a11yCheckerDecorative: true } ) )
-		).toEqual( [] );
+		expect( imageAlt( image( { alt: '', isDecorative: true } ) ) ).toEqual(
+			[]
+		);
 	} );
 
 	it( 'ignores an empty image placeholder', () => {

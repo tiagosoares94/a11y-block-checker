@@ -1,0 +1,22 @@
+.a11y-block-checker-issues {
+	margin: 0;
+
+	li {
+		margin: 0;
+	}
+}
+
+.a11y-block-checker-issue.components-button {
+	align-items: flex-start;
+	font-weight: 400;
+	gap: 8px;
+	height: auto;
+	padding: 8px;
+	text-align: start;
+	white-space: normal;
+	width: 100%;
+}
+
+.a11y-block-checker-issue__block {
+	display: block;
+}
