@@ -7,7 +7,7 @@ import {
 	PluginSidebarMoreMenuItem,
 	store as editorStore,
 } from '@wordpress/editor';
-import { useEffect, useRef, useState } from '@wordpress/element';
+import { useCallback, useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 
 import useIssues from '../hooks/use-issues';
@@ -47,10 +47,10 @@ function SidebarContent() {
 		setIsFocusPending( false );
 	}, [ issues, isFocusPending ] );
 
-	const onFixed = ( message ) => {
+	const onFixed = useCallback( ( message ) => {
 		speak( message );
 		setIsFocusPending( true );
-	};
+	}, [] );
 
 	return (
 		<div ref={ containerRef } tabIndex={ -1 }>

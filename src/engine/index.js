@@ -9,8 +9,10 @@
 
 /**
  * @typedef {Object} RuleContext
- * @property {Object[]} blocks Every block in the document, in reading order.
- * @property {number}   index  Position of the current block in `blocks`.
+ * @property {Object[]} blocks   Every block in the document, in reading order.
+ * @property {number}   index    Position of the current block in `blocks`.
+ * @property {Object}   [styles] Rendered colors and font of blocks with custom
+ *                               colors, by client ID. Only set in the editor.
  */
 
 /**
@@ -36,17 +38,22 @@ export function flattenBlocks( blocks ) {
 /**
  * Runs every rule against every block.
  *
- * @param {Object[]} blocks Block tree.
- * @param {Rule[]}   rules  Rules to run.
+ * @param {Object[]} blocks      Block tree.
+ * @param {Rule[]}   rules       Rules to run.
+ * @param {Object}   environment Extra context for the rules, such as `styles`.
  * @return {Issue[]} Issues, in reading order.
  */
-export function checkBlocks( blocks, rules ) {
+export function checkBlocks( blocks, rules, environment = {} ) {
 	const flatBlocks = flattenBlocks( blocks );
 
 	return flatBlocks.flatMap( ( block, index ) =>
 		rules.flatMap( ( rule ) => {
 			try {
-				return rule( block, { blocks: flatBlocks, index } );
+				return rule( block, {
+					...environment,
+					blocks: flatBlocks,
+					index,
+				} );
 			} catch ( error ) {
 				// A broken third-party rule must not take the editor down.
 				// eslint-disable-next-line no-console
