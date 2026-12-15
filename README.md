@@ -12,17 +12,20 @@ Requires WordPress 7.1 or later, the first version where images can be marked as
 
 ## Rules
 
-| Rule                | Severity | What it catches                                            |
-| ------------------- | -------- | ---------------------------------------------------------- |
-| `image-alt`         | error    | Images without alt text that are not marked decorative     |
-| `heading-hierarchy` | warning  | Skipped heading levels, such as an H2 followed by an H4    |
-| `multiple-h1`       | warning  | H1 headings in the content, since the post title is the H1 |
-| `link-name`         | error    | Links and buttons with no text for screen readers          |
-| `generic-link-text` | warning  | Link text such as "click here" or "read more"              |
+| Rule                | Severity | What it catches                                                     |
+| ------------------- | -------- | ------------------------------------------------------------------- |
+| `image-alt`         | error    | Images without alt text that are not marked decorative              |
+| `heading-hierarchy` | warning  | Skipped heading levels, such as an H2 followed by an H4             |
+| `multiple-h1`       | warning  | H1 headings in the content, since the post title is the H1          |
+| `link-name`         | error    | Links and buttons with no text for screen readers                   |
+| `generic-link-text` | warning  | Link text such as "click here" or "read more"                       |
+| `color-contrast`    | error    | Paragraph and Button text with custom colors below WCAG AA contrast |
+
+Contrast is measured on the colors the editor renders, so colors inherited from parent blocks or from the theme count too. Text needs 4.5:1, or 3:1 when large. Gradients and background images are skipped, since they have no single color to measure.
 
 ## Adding a rule
 
-A rule is a function that receives a block and returns a list of issues. The optional second argument, `{ blocks, index }`, holds every block in reading order and the position of the current one.
+A rule is a function that receives a block and returns a list of issues. The optional second argument, `{ blocks, index, styles }`, holds every block in reading order, the position of the current one and, in the editor, the rendered colors and font of blocks with custom colors.
 
 ```js
 import { addFilter } from "@wordpress/hooks";

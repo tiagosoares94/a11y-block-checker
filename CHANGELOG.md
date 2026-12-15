@@ -15,3 +15,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `a11yChecker.genericLinkTexts` filter, to add generic link texts in more languages.
 - Remove empty links from the sidebar, since they cannot be selected in the editor.
 - Optional `fix` property on issues, to offer an inline fix in the sidebar.
+- Color contrast rule for Paragraph and Button blocks with custom colors, measured on the rendered colors.
+
+### Changed
+
+- Typing stays responsive in long posts with the sidebar open: links are parsed once per block change, and only changed issues render again.

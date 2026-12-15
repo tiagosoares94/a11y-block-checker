@@ -3,8 +3,10 @@ import { useSelect } from '@wordpress/data';
 import { store as editorStore } from '@wordpress/editor';
 import { useDeferredValue, useMemo } from '@wordpress/element';
 
-import { checkBlocks } from '../engine';
+import { checkBlocks, flattenBlocks } from '../engine';
 import { getRules } from '../rules';
+import { hasCustomColors } from '../rules/color-contrast';
+import useCanvasStyles from './use-canvas-styles';
 
 /**
  * Returns the blocks that belong to the post, leaving its template out.
@@ -37,8 +39,15 @@ export default function useIssues() {
 	// Typing takes priority over refreshing the issues.
 	const deferredBlocks = useDeferredValue( blocks );
 
-	return useMemo(
-		() => checkBlocks( deferredBlocks, getRules() ),
+	// Only blocks with custom colors need their rendered styles.
+	const colorBlocks = useMemo(
+		() => flattenBlocks( deferredBlocks ).filter( hasCustomColors ),
 		[ deferredBlocks ]
+	);
+	const styles = useCanvasStyles( colorBlocks );
+
+	return useMemo(
+		() => checkBlocks( deferredBlocks, getRules(), { styles } ),
+		[ deferredBlocks, styles ]
 	);
 }

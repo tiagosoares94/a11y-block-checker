@@ -5,10 +5,19 @@ import {
 } from '@wordpress/block-editor';
 import { Button } from '@wordpress/components';
 import { useDispatch } from '@wordpress/data';
+import { memo } from '@wordpress/element';
 
 import fixes from '../fixes';
 
-function IssueItem( { issue, onFixed } ) {
+// Checks return new issue objects on every change: compare their content, so
+// only the items that changed render again.
+const isSameItem = ( previous, next ) =>
+	previous.onFixed === next.onFixed &&
+	[ 'ruleId', 'severity', 'message', 'clientId', 'fix' ].every(
+		( key ) => previous.issue[ key ] === next.issue[ key ]
+	);
+
+const IssueItem = memo( function IssueItemContent( { issue, onFixed } ) {
 	const { selectBlock } = useDispatch( blockEditorStore );
 	const block = useBlockDisplayInformation( issue.clientId );
 	const Fix = issue.fix && fixes[ issue.fix ];
@@ -30,7 +39,7 @@ function IssueItem( { issue, onFixed } ) {
 			{ Fix && <Fix clientId={ issue.clientId } onFixed={ onFixed } /> }
 		</li>
 	);
-}
+}, isSameItem );
 
 /**
  * List of issues. Choosing one selects its block in the editor.

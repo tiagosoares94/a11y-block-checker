@@ -119,6 +119,8 @@ const describeLink = ( link ) => ( {
 	hasImage: !! link.querySelector( 'img' ),
 } );
 
+const linkCache = new WeakMap();
+
 /**
  * Finds the links inside a block's rich text.
  *
@@ -127,6 +129,19 @@ const describeLink = ( link ) => ( {
  * @return {{ name: string, hasImage: boolean }[]} Links.
  */
 export function getLinks( { attributes } ) {
+	// The editor keeps the attributes object of unchanged blocks, so each
+	// block is parsed once per change instead of once per rule and keystroke.
+	let links = linkCache.get( attributes );
+
+	if ( ! links ) {
+		links = findLinks( attributes );
+		linkCache.set( attributes, links );
+	}
+
+	return links;
+}
+
+function findLinks( attributes ) {
 	const html = collectHtml( attributes ).filter( ( value ) =>
 		value.includes( '<a' )
 	);

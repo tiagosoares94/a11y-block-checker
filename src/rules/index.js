@@ -1,5 +1,6 @@
 import { applyFilters } from '@wordpress/hooks';
 
+import colorContrast from './color-contrast';
 import genericLinkText from './generic-link-text';
 import headingHierarchy from './heading-hierarchy';
 import imageAlt from './image-alt';
@@ -18,5 +19,6 @@ export function getRules() {
 		multipleH1,
 		linkName,
 		genericLinkText,
+		colorContrast,
 	] );
 }
