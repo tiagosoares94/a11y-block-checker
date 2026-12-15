@@ -6,12 +6,15 @@ import {
 import { Button } from '@wordpress/components';
 import { useDispatch } from '@wordpress/data';
 
-function IssueItem( { issue } ) {
+import fixes from '../fixes';
+
+function IssueItem( { issue, onFixed } ) {
 	const { selectBlock } = useDispatch( blockEditorStore );
 	const block = useBlockDisplayInformation( issue.clientId );
+	const Fix = fixes[ issue.ruleId ];
 
 	return (
-		<li>
+		<li className="a11y-block-checker-issues__item">
 			<Button
 				className="a11y-block-checker-issue"
 				onClick={ () => selectBlock( issue.clientId ) }
@@ -24,6 +27,7 @@ function IssueItem( { issue } ) {
 					{ issue.message }
 				</span>
 			</Button>
+			{ Fix && <Fix clientId={ issue.clientId } onFixed={ onFixed } /> }
 		</li>
 	);
 }
@@ -32,15 +36,17 @@ function IssueItem( { issue } ) {
  * List of issues. Choosing one selects its block in the editor.
  *
  * @param {Object}                      props
- * @param {import('../engine').Issue[]} props.issues Issues to list.
+ * @param {import('../engine').Issue[]} props.issues  Issues to list.
+ * @param {(message: string) => void}   props.onFixed Called when an inline fix is applied.
  */
-export default function IssueList( { issues } ) {
+export default function IssueList( { issues, onFixed } ) {
 	return (
 		<ul className="a11y-block-checker-issues">
 			{ issues.map( ( issue, index ) => (
 				<IssueItem
 					key={ `${ issue.clientId }-${ issue.ruleId }-${ index }` }
 					issue={ issue }
+					onFixed={ onFixed }
 				/>
 			) ) }
 		</ul>

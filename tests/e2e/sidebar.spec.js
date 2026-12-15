@@ -120,4 +120,66 @@ test.describe( 'Accessibility sidebar', () => {
 			sidebar.getByRole( 'button', { name: /^Errors/ } )
 		).toBeHidden();
 	} );
+
+	test( 'adds alternative text from the sidebar', async ( { editor } ) => {
+		const field = sidebar.getByRole( 'textbox', {
+			name: 'Alternative text',
+		} );
+
+		await field.fill( 'A grey square' );
+		await field.press( 'Enter' );
+
+		await expect(
+			sidebar.getByRole( 'button', { name: /^Errors/ } )
+		).toBeHidden();
+		await expect(
+			editor.canvas.getByAltText( 'A grey square' )
+		).toBeVisible();
+
+		// The field is gone, so focus moves to the remaining issue.
+		await expect(
+			sidebar.getByRole( 'button', { name: /H4 follows H2/ } )
+		).toBeFocused();
+	} );
+
+	test( 'marks an image as decorative from the sidebar', async ( {
+		editor,
+		page,
+	} ) => {
+		await sidebar
+			.getByRole( 'button', { name: 'Mark as decorative' } )
+			.click();
+
+		await expect(
+			sidebar.getByRole( 'button', { name: /^Errors/ } )
+		).toBeHidden();
+
+		const blocks = await editor.getBlocks();
+		const image = blocks.find( ( { name } ) => name === 'core/image' );
+		expect( image.attributes ).toMatchObject( {
+			isDecorative: true,
+			alt: '',
+		} );
+
+		await editor.openDocumentSettingsSidebar();
+		await editor.canvas
+			.getByRole( 'document', { name: 'Block: Image' } )
+			.click();
+		await expect(
+			page.getByRole( 'checkbox', { name: 'Mark as decorative' } )
+		).toBeChecked();
+	} );
+
+	test( 'does not save an empty description', async () => {
+		await sidebar
+			.getByRole( 'textbox', { name: 'Alternative text' } )
+			.fill( '   ' );
+
+		await expect(
+			sidebar.getByRole( 'button', { name: 'Save' } )
+		).toBeDisabled();
+		await expect(
+			sidebar.getByRole( 'button', { name: 'Errors (1)' } )
+		).toBeVisible();
+	} );
 } );

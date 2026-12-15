@@ -7,6 +7,7 @@ module.exports = [
 		settings: {
 			// Provided by WordPress at runtime, so they are not installed.
 			'import/core-modules': [
+				'@wordpress/a11y',
 				'@wordpress/block-editor',
 				'@wordpress/components',
 				'@wordpress/core-data',

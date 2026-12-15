@@ -6,11 +6,39 @@
 	}
 }
 
+.a11y-block-checker-issues__item + .a11y-block-checker-issues__item {
+	border-top: 1px solid #ddd;
+	margin-top: 8px;
+	padding-top: 8px;
+}
+
+.a11y-block-checker-fix {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 4px 8px 8px;
+}
+
+.a11y-block-checker-fix__preview {
+	border-radius: 2px;
+	max-height: 120px;
+	max-width: 100%;
+	object-fit: contain;
+	align-self: flex-start;
+}
+
+.a11y-block-checker-fix__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
 .a11y-block-checker-issue.components-button {
 	align-items: flex-start;
 	font-weight: 400;
 	gap: 8px;
 	height: auto;
+	min-height: 40px;
 	padding: 8px;
 	text-align: start;
 	white-space: normal;
