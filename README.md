@@ -10,6 +10,8 @@ Open the **Accessibility** sidebar in the editor to see every issue in the post,
 
 While the sidebar is open, blocks with issues are outlined in the editor: dashed for errors, dotted for warnings. A selected block with issues also gets a toolbar button that opens the sidebar.
 
+The same list appears in the panel shown before publishing. It opens by itself when there are errors.
+
 Requires WordPress 7.1 or later, the first version where images can be marked as decorative.
 
 ## Rules
