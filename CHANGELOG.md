@@ -20,6 +20,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `a11y-block-checker` data store with the issues of the current post.
 - Accessibility section in the pre-publish panel, open by default when there are errors.
 
+### Fixed
+
+- Content inside synced patterns was not checked.
+
 ### Changed
 
 - Typing stays responsive in long posts with the sidebar open: links are parsed once per block change, and only changed issues render again.
