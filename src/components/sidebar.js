@@ -10,13 +10,13 @@ import {
 import { useCallback, useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 
-import useIssues from '../hooks/use-issues';
+import { SIDEBAR_NAME } from '../constants';
+import { store } from '../store';
 import IssueList from './issue-list';
-
-const SIDEBAR_NAME = 'a11y-block-checker';
+import IssueTracker from './issue-tracker';
 
 function SidebarContent() {
-	const issues = useIssues();
+	const issues = useSelect( ( select ) => select( store ).getIssues(), [] );
 	const containerRef = useRef();
 	const [ isFocusPending, setIsFocusPending ] = useState( false );
 
@@ -117,6 +117,7 @@ export default function Sidebar() {
 
 	return (
 		<>
+			<IssueTracker />
 			<PluginSidebarMoreMenuItem
 				target={ SIDEBAR_NAME }
 				icon="universal-access-alt"

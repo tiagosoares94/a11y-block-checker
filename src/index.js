@@ -1,6 +1,9 @@
 import { registerPlugin } from '@wordpress/plugins';
 
+import './store';
+import './block-indicators';
 import Sidebar from './components/sidebar';
+import { PLUGIN_NAME } from './constants';
 import './editor.scss';
 
-registerPlugin( 'a11y-block-checker', { render: Sidebar } );
+registerPlugin( PLUGIN_NAME, { render: Sidebar } );

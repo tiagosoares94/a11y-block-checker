@@ -16,6 +16,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Remove empty links from the sidebar, since they cannot be selected in the editor.
 - Optional `fix` property on issues, to offer an inline fix in the sidebar.
 - Color contrast rule for Paragraph and Button blocks with custom colors, measured on the rendered colors.
+- Outlines on blocks with issues while the sidebar is open, and a toolbar button that opens it.
+- `a11y-block-checker` data store with the issues of the current post.
 
 ### Changed
 

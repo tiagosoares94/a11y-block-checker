@@ -21,6 +21,7 @@ class Assets {
 	 */
 	public function register(): void {
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
+		add_action( 'enqueue_block_assets', array( $this, 'enqueue_canvas_assets' ) );
 	}
 
 	/**
@@ -64,5 +65,33 @@ class Assets {
 			$asset['version']
 		);
 		wp_style_add_data( self::HANDLE, 'rtl', 'replace' );
+	}
+
+	/**
+	 * Enqueues the styles for blocks with issues inside the editor canvas.
+	 *
+	 * The canvas is an iframe, which only loads styles from this hook.
+	 */
+	public function enqueue_canvas_assets(): void {
+		// This hook also runs on the front end, where issues are never shown.
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		$asset_file = plugin_dir_path( PLUGIN_FILE ) . 'build/canvas.asset.php';
+
+		if ( ! is_readable( $asset_file ) ) {
+			return;
+		}
+
+		$asset = require $asset_file;
+
+		wp_enqueue_style(
+			self::HANDLE . '-canvas',
+			plugins_url( 'build/canvas.css', PLUGIN_FILE ),
+			array(),
+			$asset['version']
+		);
+		wp_style_add_data( self::HANDLE . '-canvas', 'rtl', 'replace' );
 	}
 }

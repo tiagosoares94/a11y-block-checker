@@ -8,6 +8,8 @@ Real-time accessibility feedback inside the block editor: catch missing alt text
 
 Open the **Accessibility** sidebar in the editor to see every issue in the post, grouped into errors and warnings. The list updates as you edit, and choosing an issue selects its block. Images without alternative text can be described, or marked as decorative, right from the sidebar.
 
+While the sidebar is open, blocks with issues are outlined in the editor: dashed for errors, dotted for warnings. A selected block with issues also gets a toolbar button that opens the sidebar.
+
 Requires WordPress 7.1 or later, the first version where images can be marked as decorative.
 
 ## Rules
@@ -60,6 +62,17 @@ addFilter("a11yChecker.genericLinkTexts", "my-plugin/spanish", (texts) => [
   "haga clic aquí",
   "leer más",
 ]);
+```
+
+## Reading issues from another plugin
+
+The issues of the current post live in the `a11y-block-checker` data store and stay up to date while editing.
+
+```js
+import { select } from '@wordpress/data';
+
+select( 'a11y-block-checker' ).getIssues(); // Every issue, in reading order.
+select( 'a11y-block-checker' ).getBlockIssues( clientId ); // Issues of one block.
 ```
 
 ## Development
