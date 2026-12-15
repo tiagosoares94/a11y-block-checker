@@ -10,3 +10,5 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Rule engine with the `a11yChecker.rules` filter.
 - Image alternative text rule.
 - Heading hierarchy rule.
+- Rules for H1 headings in the content, links and buttons without accessible text, and generic link text.
+- `a11yChecker.genericLinkTexts` filter, to add generic link texts in more languages.

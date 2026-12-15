@@ -12,34 +12,49 @@ Requires WordPress 7.1 or later, the first version where images can be marked as
 
 ## Rules
 
-| Rule                | Severity | What it catches                                         |
-| ------------------- | -------- | ------------------------------------------------------- |
-| `image-alt`         | error    | Images without alt text that are not marked decorative  |
-| `heading-hierarchy` | warning  | Skipped heading levels, such as an H2 followed by an H4 |
+| Rule                | Severity | What it catches                                            |
+| ------------------- | -------- | ---------------------------------------------------------- |
+| `image-alt`         | error    | Images without alt text that are not marked decorative     |
+| `heading-hierarchy` | warning  | Skipped heading levels, such as an H2 followed by an H4    |
+| `multiple-h1`       | warning  | H1 headings in the content, since the post title is the H1 |
+| `link-name`         | error    | Links and buttons with no text for screen readers          |
+| `generic-link-text` | warning  | Link text such as "click here" or "read more"              |
 
 ## Adding a rule
 
 A rule is a function that receives a block and returns a list of issues. The optional second argument, `{ blocks, index }`, holds every block in reading order and the position of the current one.
 
 ```js
-import { addFilter } from '@wordpress/hooks';
+import { addFilter } from "@wordpress/hooks";
 
-const noEmptyQuotes = ( { name, clientId, innerBlocks } ) =>
-	name === 'core/quote' && innerBlocks.length === 0
-		? [
-				{
-					ruleId: 'my-plugin/no-empty-quotes',
-					severity: 'warning',
-					message: 'Quote is empty.',
-					clientId,
-				},
-		  ]
-		: [];
+const noEmptyQuotes = ({ name, clientId, innerBlocks }) =>
+  name === "core/quote" && innerBlocks.length === 0
+    ? [
+        {
+          ruleId: "my-plugin/no-empty-quotes",
+          severity: "warning",
+          message: "Quote is empty.",
+          clientId,
+        },
+      ]
+    : [];
 
-addFilter( 'a11yChecker.rules', 'my-plugin/no-empty-quotes', ( rules ) => [
-	...rules,
-	noEmptyQuotes,
-] );
+addFilter("a11yChecker.rules", "my-plugin/no-empty-quotes", (rules) => [
+  ...rules,
+  noEmptyQuotes,
+]);
+```
+
+### Generic link texts in other languages
+
+`generic-link-text` knows English and Portuguese phrases. Add others with the `a11yChecker.genericLinkTexts` filter. Case and surrounding punctuation are ignored.
+
+```js
+addFilter("a11yChecker.genericLinkTexts", "my-plugin/spanish", (texts) => [
+  ...texts,
+  "haga clic aquí",
+  "leer más",
+]);
 ```
 
 ## Development
