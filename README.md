@@ -69,10 +69,10 @@ addFilter("a11yChecker.genericLinkTexts", "my-plugin/spanish", (texts) => [
 The issues of the current post live in the `a11y-block-checker` data store and stay up to date while editing.
 
 ```js
-import { select } from '@wordpress/data';
+import { select } from "@wordpress/data";
 
-select( 'a11y-block-checker' ).getIssues(); // Every issue, in reading order.
-select( 'a11y-block-checker' ).getBlockIssues( clientId ); // Issues of one block.
+select("a11y-block-checker").getIssues(); // Every issue, in reading order.
+select("a11y-block-checker").getBlockIssues(clientId); // Issues of one block.
 ```
 
 ## Development
