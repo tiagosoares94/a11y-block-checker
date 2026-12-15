@@ -13,3 +13,5 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Heading hierarchy rule.
 - Rules for H1 headings in the content, links and buttons without accessible text, and generic link text.
 - `a11yChecker.genericLinkTexts` filter, to add generic link texts in more languages.
+- Remove empty links from the sidebar, since they cannot be selected in the editor.
+- Optional `fix` property on issues, to offer an inline fix in the sidebar.

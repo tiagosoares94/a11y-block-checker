@@ -45,6 +45,8 @@ addFilter("a11yChecker.rules", "my-plugin/no-empty-quotes", (rules) => [
 ]);
 ```
 
+An issue can also name an inline fix that the sidebar shows under it, with the optional `fix` property. The built-in fixes are `image-alt`, which asks for alternative text, and `remove-empty-links`.
+
 ### Generic link texts in other languages
 
 `generic-link-text` knows English and Portuguese phrases. Add others with the `a11yChecker.genericLinkTexts` filter. Case and surrounding punctuation are ignored.

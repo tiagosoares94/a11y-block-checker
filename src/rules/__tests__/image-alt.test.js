@@ -16,6 +16,7 @@ describe( 'imageAlt', () => {
 				severity: 'error',
 				message: expect.any( String ),
 				clientId: 'image-1',
+				fix: 'image-alt',
 			},
 		] );
 	} );

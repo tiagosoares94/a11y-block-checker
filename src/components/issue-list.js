@@ -11,7 +11,7 @@ import fixes from '../fixes';
 function IssueItem( { issue, onFixed } ) {
 	const { selectBlock } = useDispatch( blockEditorStore );
 	const block = useBlockDisplayInformation( issue.clientId );
-	const Fix = fixes[ issue.ruleId ];
+	const Fix = issue.fix && fixes[ issue.fix ];
 
 	return (
 		<li className="a11y-block-checker-issues__item">

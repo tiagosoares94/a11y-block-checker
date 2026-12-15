@@ -13,17 +13,26 @@ describe( 'linkName', () => {
 	it.each( [
 		'<a href="/a"></a>',
 		'<a href="/a"> </a>',
-		'<a href="/a"><img src="/i.png" alt=""></a>',
 		'<a href="/a"><span aria-hidden="true">→</span></a>',
-	] )( 'flags an unnamed link: %s', ( html ) => {
+	] )( 'flags an empty link and offers to remove it: %s', ( html ) => {
 		expect( linkName( paragraph( `See ${ html }` ) ) ).toEqual( [
 			{
 				ruleId: 'link-name',
 				severity: 'error',
-				message: expect.any( String ),
+				message: expect.stringContaining( '1 link has no text' ),
 				clientId: 'block',
+				fix: 'remove-empty-links',
 			},
 		] );
+	} );
+
+	it( 'asks for alt text when the link holds an image', () => {
+		const [ issue ] = linkName(
+			paragraph( '<a href="/a"><img src="/i.png" alt=""></a>' )
+		);
+
+		expect( issue.message ).toContain( 'only an image' );
+		expect( issue ).not.toHaveProperty( 'fix' );
 	} );
 
 	it.each( [
@@ -50,10 +59,13 @@ describe( 'linkName', () => {
 		expect( linkName( table ) ).toHaveLength( 1 );
 	} );
 
-	it( 'flags each unnamed link', () => {
-		expect(
-			linkName( paragraph( '<a href="/a"></a> and <a href="/b"></a>' ) )
-		).toHaveLength( 2 );
+	it( 'reports all empty links of a block in one issue', () => {
+		const issues = linkName(
+			paragraph( '<a href="/a"></a> and <a href="/b"></a>' )
+		);
+
+		expect( issues ).toHaveLength( 1 );
+		expect( issues[ 0 ].message ).toContain( '2 links have no text' );
 	} );
 
 	describe( 'image', () => {
