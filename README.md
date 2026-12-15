@@ -6,7 +6,7 @@ Real-time accessibility feedback inside the block editor: catch missing alt text
 
 ## How it works
 
-Open the **Accessibility** sidebar in the editor to see every issue in the post, grouped into errors and warnings. The list updates as you edit, and choosing an issue selects its block.
+Open the **Accessibility** sidebar in the editor to see every issue in the post, grouped into errors and warnings. The list updates as you edit, and choosing an issue selects its block. Images without alternative text can be described, or marked as decorative, right from the sidebar.
 
 Requires WordPress 7.1 or later, the first version where images can be marked as decorative.
 
