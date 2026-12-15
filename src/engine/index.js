@@ -4,6 +4,7 @@
  * @property {'error'|'warning'} severity Issue severity.
  * @property {string}            message  Translated, user-facing message.
  * @property {string}            clientId Block the issue belongs to.
+ * @property {string}            [fix]    Inline fix the sidebar offers, by name.
  */
 
 /**

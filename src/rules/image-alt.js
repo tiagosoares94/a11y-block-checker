@@ -26,6 +26,7 @@ export default function imageAlt( { name, attributes, clientId } ) {
 				'a11y-block-checker'
 			),
 			clientId,
+			fix: 'image-alt',
 		},
 	];
 }
