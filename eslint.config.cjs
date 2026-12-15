@@ -10,6 +10,7 @@ module.exports = [
 				'@wordpress/a11y',
 				'@wordpress/block-editor',
 				'@wordpress/components',
+				'@wordpress/compose',
 				'@wordpress/core-data',
 				'@wordpress/data',
 				'@wordpress/editor',

@@ -1,0 +1,15 @@
+// Loaded inside the editor canvas only.
+// Outlines differ in style, not only in color, and reach 3:1 against white.
+
+.a11y-block-checker-has-error,
+.a11y-block-checker-has-warning {
+	outline-offset: 4px;
+}
+
+.a11y-block-checker-has-error:not(:focus) {
+	outline: 2px dashed #cc1818;
+}
+
+.a11y-block-checker-has-warning:not(:focus) {
+	outline: 2px dotted #8a6100;
+}

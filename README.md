@@ -8,6 +8,8 @@ Real-time accessibility feedback inside the block editor: catch missing alt text
 
 Open the **Accessibility** sidebar in the editor to see every issue in the post, grouped into errors and warnings. The list updates as you edit, and choosing an issue selects its block. Images without alternative text can be described, or marked as decorative, right from the sidebar.
 
+While the sidebar is open, blocks with issues are outlined in the editor: dashed for errors, dotted for warnings. A selected block with issues also gets a toolbar button that opens the sidebar.
+
 Requires WordPress 7.1 or later, the first version where images can be marked as decorative.
 
 ## Rules
@@ -28,24 +30,24 @@ Contrast is measured on the colors the editor renders, so colors inherited from 
 A rule is a function that receives a block and returns a list of issues. The optional second argument, `{ blocks, index, styles }`, holds every block in reading order, the position of the current one and, in the editor, the rendered colors and font of blocks with custom colors.
 
 ```js
-import { addFilter } from "@wordpress/hooks";
+import { addFilter } from '@wordpress/hooks';
 
-const noEmptyQuotes = ({ name, clientId, innerBlocks }) =>
-  name === "core/quote" && innerBlocks.length === 0
-    ? [
-        {
-          ruleId: "my-plugin/no-empty-quotes",
-          severity: "warning",
-          message: "Quote is empty.",
-          clientId,
-        },
-      ]
-    : [];
+const noEmptyQuotes = ( { name, clientId, innerBlocks } ) =>
+	name === 'core/quote' && innerBlocks.length === 0
+		? [
+				{
+					ruleId: 'my-plugin/no-empty-quotes',
+					severity: 'warning',
+					message: 'Quote is empty.',
+					clientId,
+				},
+			]
+		: [];
 
-addFilter("a11yChecker.rules", "my-plugin/no-empty-quotes", (rules) => [
-  ...rules,
-  noEmptyQuotes,
-]);
+addFilter( 'a11yChecker.rules', 'my-plugin/no-empty-quotes', ( rules ) => [
+	...rules,
+	noEmptyQuotes,
+] );
 ```
 
 An issue can also name an inline fix that the sidebar shows under it, with the optional `fix` property. The built-in fixes are `image-alt`, which asks for alternative text, and `remove-empty-links`.
@@ -55,11 +57,22 @@ An issue can also name an inline fix that the sidebar shows under it, with the o
 `generic-link-text` knows English and Portuguese phrases. Add others with the `a11yChecker.genericLinkTexts` filter. Case and surrounding punctuation are ignored.
 
 ```js
-addFilter("a11yChecker.genericLinkTexts", "my-plugin/spanish", (texts) => [
-  ...texts,
-  "haga clic aquí",
-  "leer más",
-]);
+addFilter( 'a11yChecker.genericLinkTexts', 'my-plugin/spanish', ( texts ) => [
+	...texts,
+	'haga clic aquí',
+	'leer más',
+] );
+```
+
+## Reading issues from another plugin
+
+The issues of the current post live in the `a11y-block-checker` data store and stay up to date while editing.
+
+```js
+import { select } from '@wordpress/data';
+
+select( 'a11y-block-checker' ).getIssues(); // Every issue, in reading order.
+select( 'a11y-block-checker' ).getBlockIssues( clientId ); // Issues of one block.
 ```
 
 ## Development
