@@ -12,6 +12,8 @@ While the sidebar is open, blocks with issues are outlined in the editor: dashed
 
 The same list appears in the panel shown before publishing. It opens by itself when there are errors.
 
+Content from synced patterns is checked too, in reading order. Since it cannot be edited from the post, its issues point to the pattern block and ask to edit the original pattern.
+
 Requires WordPress 7.1 or later, the first version where images can be marked as decorative.
 
 ## Rules
