@@ -10,10 +10,10 @@ export default function imageAlt( { name, attributes, clientId } ) {
 		return [];
 	}
 
-	const { url, alt, a11yCheckerDecorative } = attributes;
+	const { url, alt, isDecorative } = attributes;
 
 	// Without a URL the block is still an empty placeholder.
-	if ( ! url || a11yCheckerDecorative || alt?.trim() ) {
+	if ( ! url || isDecorative || alt?.trim() ) {
 		return [];
 	}
 

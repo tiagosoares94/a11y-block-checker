@@ -23,6 +23,36 @@ jobs:
       - run: npm run test:unit
       - run: npm run build
 
+  e2e:
+    name: Playwright (WordPress ${{ matrix.wordpress }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - wordpress: minimum
+            core: WordPress/WordPress#7.1-branch
+          - wordpress: latest
+            core: ''
+    env:
+      WP_ENV_CORE: ${{ matrix.core }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run env start
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-${{ matrix.wordpress }}
+          path: artifacts/test-results
+
   php:
     name: PHPCS
     runs-on: ubuntu-latest
