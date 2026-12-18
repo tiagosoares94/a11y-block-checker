@@ -4,6 +4,7 @@ import { store as editorStore } from '@wordpress/editor';
 
 import IssueTracker from './issue-tracker';
 import PrePublishPanel from './pre-publish-panel';
+import PublishLock from './publish-lock';
 import Sidebar from './sidebar';
 
 /**
@@ -25,6 +26,7 @@ export default function Plugin() {
 			<IssueTracker />
 			<Sidebar />
 			<PrePublishPanel />
+			<PublishLock />
 		</>
 	);
 }

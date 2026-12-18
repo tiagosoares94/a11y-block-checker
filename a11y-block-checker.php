@@ -21,5 +21,9 @@ defined( 'ABSPATH' ) || exit;
 const PLUGIN_FILE = __FILE__;
 
 require_once __DIR__ . '/includes/class-assets.php';
+require_once __DIR__ . '/includes/class-settings.php';
+require_once __DIR__ . '/includes/class-settings-page.php';
 
 ( new Assets() )->register();
+( new Settings() )->register();
+( new Settings_Page() )->register();

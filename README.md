@@ -2,7 +2,7 @@
 
 Real-time accessibility feedback inside the block editor: catch missing alt text, broken heading structure and vague links before you hit Publish.
 
-> **Status:** early development. The editor sidebar and the first two rules are in place. More rules are next.
+> **Status:** early development. The six rules, the editor sidebar and the pre-publish checks are in place. Translations and a live demo are next.
 
 ## How it works
 
@@ -13,6 +13,15 @@ While the sidebar is open, blocks with issues are outlined in the editor: dashed
 The same list appears in the panel shown before publishing. It opens by itself when there are errors.
 
 Content from synced patterns is checked too, in reading order. Since it cannot be edited from the post, its issues point to the pattern block and ask to edit the original pattern.
+
+### Blocking publication
+
+Under **Settings > Accessibility Checker**, administrators can block publishing while a post has errors. It is off by default.
+
+- Warnings never block.
+- Drafts can always be saved, and posts already published or scheduled can always be updated.
+- Contributors can still submit a post for review. It is blocked when someone tries to publish it.
+- It applies to the block editor only: the REST API, WP-CLI and Quick Edit are not checked.
 
 Requires WordPress 7.1 or later, the first version where images can be marked as decorative.
 
