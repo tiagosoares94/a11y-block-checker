@@ -1,0 +1,232 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt_BR\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Last-Translator: Tiago Soares\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-19T01:53:09+00:00\n"
+"POT-Creation-Date: 2026-12-19T01:51:34+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Project-Id-Version: A11y Block Checker 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/a11y-block-checker\n"
+"X-Domain: a11y-block-checker\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: a11y-block-checker.php:3
+msgid "A11y Block Checker"
+msgstr "A11y Block Checker"
+
+#. Description of the plugin
+#: a11y-block-checker.php:4
+msgid "Real-time accessibility feedback inside the block editor."
+msgstr "Avisos de acessibilidade em tempo real dentro do editor de blocos."
+
+#. Author of the plugin
+#: a11y-block-checker.php:8
+msgid "Tiago Soares"
+msgstr "Tiago Soares"
+
+#: includes/class-settings-page.php:33
+#: includes/class-settings-page.php:34
+msgid "Accessibility Checker"
+msgstr "Verificador de acessibilidade"
+
+#: includes/class-settings-page.php:78
+msgid "Settings"
+msgstr "Configurações"
+
+#: includes/class-settings.php:40
+msgid "Accessibility checker settings"
+msgstr "Configurações do verificador de acessibilidade"
+
+#: includes/class-settings.php:49
+msgid "Whether posts with accessibility errors cannot be published from the editor."
+msgstr "Se posts com erros de acessibilidade não podem ser publicados pelo editor."
+
+#. translators: %d: number of accessibility issues.
+#: build/index.js:2
+#, js-format
+msgid "%d accessibility issue"
+msgid_plural "%d accessibility issues"
+msgstr[0] "%d problema de acessibilidade"
+msgstr[1] "%d problemas de acessibilidade"
+
+#. translators: 1: measured contrast ratio, 2: minimum ratio.
+#: build/index.js:3
+#, js-format
+msgid "Text contrast is %1$s:1, below the minimum of %2$s:1. Choose a darker or lighter color."
+msgstr "O contraste do texto é %1$s:1, abaixo do mínimo de %2$s:1. Escolha uma cor mais escura ou mais clara."
+
+#. translators: %s: link text, such as "click here".
+#: build/index.js:4
+#, js-format
+msgid "Link text \"%s\" does not say where the link goes. Describe the destination instead."
+msgstr "O texto \"%s\" não diz para onde o link leva. Descreva o destino."
+
+#. translators: 1: current heading level, 2: previous heading level, 3: expected heading level.
+#: build/index.js:5
+#, js-format
+msgid "Heading level skipped: H%1$d follows H%2$d. Use H%3$d instead."
+msgstr "Nível de título pulado: H%1$d vem depois de H%2$d. Use H%3$d."
+
+#: build/index.js:5
+msgid "Image has no alternative text. Describe it or mark it as decorative."
+msgstr "A imagem não tem texto alternativo. Descreva-a ou marque-a como decorativa."
+
+#: build/index.js:5
+msgid "Linked image is marked as decorative, so the link has no text. Describe the image instead."
+msgstr "A imagem com link está marcada como decorativa, então o link fica sem texto. Descreva a imagem."
+
+#: build/index.js:5
+msgid "Button has no text that screen readers can announce."
+msgstr "O botão não tem texto que leitores de tela possam anunciar."
+
+#. translators: %d: number of links.
+#: build/index.js:6
+#, js-format
+msgid "%d link has no text, so screen readers cannot announce it. It is invisible in the editor: remove it here."
+msgid_plural "%d links have no text, so screen readers cannot announce them. They are invisible in the editor: remove them here."
+msgstr[0] "%d link não tem texto, então leitores de tela não conseguem anunciá-lo. Ele fica invisível no editor: remova-o aqui."
+msgstr[1] "%d links não têm texto, então leitores de tela não conseguem anunciá-los. Eles ficam invisíveis no editor: remova-os aqui."
+
+#. translators: %d: number of links.
+#: build/index.js:7
+#, js-format
+msgid "%d link holds only an image without alternative text. Click the image in the text and describe where the link goes."
+msgid_plural "%d links hold only images without alternative text. Click each image in the text and describe where its link goes."
+msgstr[0] "%d link contém só uma imagem sem texto alternativo. Clique na imagem no texto e descreva para onde o link leva."
+msgstr[1] "%d links contêm só imagens sem texto alternativo. Clique em cada imagem no texto e descreva para onde o link leva."
+
+#: build/index.js:7
+msgid "The post title is already the main heading (H1). Use H2 for sections."
+msgstr "O título do post já é o título principal (H1). Use H2 para as seções."
+
+#. translators: %s: issue message.
+#: build/index.js:8
+#, js-format
+msgid "%s This is inside a synced pattern: edit the original pattern to fix it."
+msgstr "%s Isso está dentro de um padrão sincronizado: edite o padrão original para corrigir."
+
+#: build/index.js:8
+msgid "Alternative text added."
+msgstr "Texto alternativo adicionado."
+
+#: build/index.js:8
+msgid "Alternative text"
+msgstr "Texto alternativo"
+
+#: build/index.js:8
+msgid "Describe what the image shows and why it matters here."
+msgstr "Descreva o que a imagem mostra e por que ela importa aqui."
+
+#: build/index.js:8
+msgid "Save"
+msgstr "Salvar"
+
+#: build/index.js:8
+msgid "Image marked as decorative."
+msgstr "Imagem marcada como decorativa."
+
+#: build/index.js:8
+msgid "Mark as decorative"
+msgstr "Marcar como decorativa"
+
+#: build/index.js:8
+msgid "Empty links removed."
+msgstr "Links vazios removidos."
+
+#: build/index.js:8
+msgid "Remove empty links"
+msgstr "Remover links vazios"
+
+#. translators: %d: number of errors.
+#: build/index.js:9
+#, js-format
+msgid "%d error"
+msgid_plural "%d errors"
+msgstr[0] "%d erro"
+msgstr[1] "%d erros"
+
+#. translators: %d: number of warnings.
+#: build/index.js:10
+#, js-format
+msgid "%d warning"
+msgid_plural "%d warnings"
+msgstr[0] "%d aviso"
+msgstr[1] "%d avisos"
+
+#: build/index.js:10
+#: build/index.js:14
+msgid "Accessibility"
+msgstr "Acessibilidade"
+
+#. translators: 1: number of errors, 2: number of warnings.
+#: build/index.js:11
+#, js-format
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+#. translators: %s: issue counts, such as "1 error, 2 warnings".
+#: build/index.js:12
+#, js-format
+msgid "Accessibility: %s"
+msgstr "Acessibilidade: %s"
+
+#: build/index.js:12
+msgid "Fix the accessibility errors to publish. You can still save a draft."
+msgstr "Corrija os erros de acessibilidade para publicar. Você ainda pode salvar um rascunho."
+
+#: build/index.js:12
+msgid "No accessibility issues found."
+msgstr "Nenhum problema de acessibilidade encontrado."
+
+#: build/index.js:12
+msgid "Errors"
+msgstr "Erros"
+
+#: build/index.js:12
+msgid "Warnings"
+msgstr "Avisos"
+
+#: build/index.js:12
+msgid "No issues found."
+msgstr "Nenhum problema encontrado."
+
+#. translators: %d: number of errors.
+#: build/index.js:13
+#, js-format
+msgid "Errors (%d)"
+msgstr "Erros (%d)"
+
+#. translators: %d: number of warnings.
+#: build/index.js:14
+#, js-format
+msgid "Warnings (%d)"
+msgstr "Avisos (%d)"
+
+#: build/settings.js:1
+msgid "Settings saved."
+msgstr "Configurações salvas."
+
+#: build/settings.js:1
+msgid "The settings could not be saved. Try again."
+msgstr "Não foi possível salvar as configurações. Tente novamente."
+
+#: build/settings.js:1
+msgid "Block publishing when there are errors"
+msgstr "Bloquear a publicação quando houver erros"
+
+#: build/settings.js:1
+msgid "Posts with accessibility errors cannot be published from the editor. Warnings never block, and neither do drafts or updates to published posts."
+msgstr "Posts com erros de acessibilidade não podem ser publicados pelo editor. Avisos nunca bloqueiam. Rascunhos e atualizações de posts já publicados também continuam liberados."
+
+#: build/settings.js:1
+msgid "Save settings"
+msgstr "Salvar configurações"
+
+#: build/settings.js:1
+msgid "The settings could not be loaded. Reload the page to try again."
+msgstr "Não foi possível carregar as configurações. Recarregue a página para tentar novamente."

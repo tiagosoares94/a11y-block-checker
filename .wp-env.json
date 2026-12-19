@@ -6,6 +6,6 @@
 		"wp-content/plugins/a11y-block-checker": "."
 	},
 	"lifecycleScripts": {
-		"afterStart": "wp-env run cli wp plugin activate a11y-block-checker"
+		"afterStart": "wp-env run cli wp plugin activate a11y-block-checker && wp-env run cli wp language core install pt_BR"
 	}
 }

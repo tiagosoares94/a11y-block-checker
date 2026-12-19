@@ -1,6 +1,8 @@
 node_modules/
 vendor/
 build/
+languages/*.json
+languages/*.l10n.php
 *.log
 *.zip
 .DS_Store
