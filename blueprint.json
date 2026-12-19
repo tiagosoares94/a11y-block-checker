@@ -22,10 +22,8 @@
 		{
 			"step": "installPlugin",
 			"pluginData": {
-				"resource": "git:directory",
-				"url": "https://github.com/tiagosoares94/a11y-block-checker",
-				"ref": "playground",
-				"refType": "branch"
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/tiagosoares94/a11y-block-checker/playground/a11y-block-checker.zip"
 			},
 			"options": {
 				"activate": true,

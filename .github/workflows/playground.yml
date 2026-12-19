@@ -1,7 +1,9 @@
 name: Playground
 
-# Publishes the compiled plugin to the `playground` branch, where blueprint.json
-# installs it from: the build folder is not versioned in main.
+# Publishes a zip of the compiled plugin to the `playground` branch, where
+# blueprint.json installs it from: the build folder is not versioned in main.
+# Browsers can download it straight from GitHub, while installing from a Git
+# branch would go through a third-party proxy.
 on:
   push:
     branches: [main]
@@ -32,8 +34,9 @@ jobs:
       - run: wp i18n make-php languages && wp i18n make-json languages
       - name: Push to the playground branch
         run: |
-          mkdir demo
-          cp -r a11y-block-checker.php uninstall.php LICENSE includes build languages playground demo/
+          mkdir -p package/a11y-block-checker demo
+          cp -r a11y-block-checker.php uninstall.php LICENSE includes build languages playground package/a11y-block-checker/
+          (cd package && zip -qr ../demo/a11y-block-checker.zip a11y-block-checker)
           cd demo
           git init --quiet --initial-branch=playground
           git config user.name 'github-actions[bot]'

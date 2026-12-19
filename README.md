@@ -7,7 +7,7 @@ Real-time accessibility feedback inside the block editor: catch missing alt text
 
 **[Try it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/tiagosoares94/a11y-block-checker/main/blueprint.json)**: the demo runs in WordPress Playground, with nothing to install, and opens a draft with an issue for each rule.
 
-![The block editor with the Accessibility sidebar open. It lists errors and warnings, and the blocks behind them are outlined in the post.](.github/assets/editor.png)
+![Animation of the Accessibility sidebar in the block editor. An image is described from the sidebar and an empty link is removed, and both issues leave the list. Choosing a heading issue then selects its block in the post.](.github/assets/demo.gif)
 
 ## Features
 
@@ -130,7 +130,7 @@ npm run env start   # WordPress at http://localhost:8888 (admin / password)
 
 ### Playground demo
 
-`blueprint.json` sets up the demo and `playground/` holds its content. On every push to `main`, a workflow compiles the plugin and publishes it to the `playground` branch, where the blueprint installs it from.
+`blueprint.json` sets up the demo and `playground/` holds its content. On every push to `main`, a workflow compiles the plugin and publishes a zip of it to the `playground` branch, where the blueprint installs it from.
 
 ### Translations
 
