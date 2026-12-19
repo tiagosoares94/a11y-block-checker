@@ -1,6 +1,9 @@
 # A11y Block Checker
 
 [![CI](https://github.com/tiagosoares94/a11y-block-checker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tiagosoares94/a11y-block-checker/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/tiagosoares94/a11y-block-checker)](https://github.com/tiagosoares94/a11y-block-checker/releases/latest)
+![WordPress 7.1+](https://img.shields.io/badge/WordPress-7.1%2B-21759b?logo=wordpress)
+![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4?logo=php&logoColor=white)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
 
 Real-time accessibility feedback inside the block editor: catch missing alt text, broken heading structure and vague links before you hit Publish.
@@ -8,6 +11,10 @@ Real-time accessibility feedback inside the block editor: catch missing alt text
 **[Try it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/tiagosoares94/a11y-block-checker/main/blueprint.json)**: the demo runs in WordPress Playground, with nothing to install, and opens a draft with an issue for each rule.
 
 ![Animation of the Accessibility sidebar in the block editor. An image is described from the sidebar and an empty link is removed, and both issues leave the list. Choosing a heading issue then selects its block in the post.](.github/assets/demo.gif)
+
+## Why
+
+Most accessibility checkers scan a page after it is published, and their reports reach a developer, not the person who wrote the post. Missing alt text, skipped headings and "click here" links are content problems, so this plugin points them out to the author while they write, next to the block that has them, and lets them fix most of them without leaving the editor.
 
 ## Features
 
@@ -22,7 +29,13 @@ Available in English and Brazilian Portuguese.
 
 ## Installation
 
-There is no packaged release yet. To use the plugin now, build it from source inside `wp-content/plugins`, with Node 24:
+1. Download [`a11y-block-checker.zip`](https://github.com/tiagosoares94/a11y-block-checker/releases/latest/download/a11y-block-checker.zip) from the [latest release](https://github.com/tiagosoares94/a11y-block-checker/releases/latest).
+2. Upload it under **Plugins > Add New Plugin > Upload Plugin** and activate it.
+3. Open the **Accessibility** sidebar in the editor.
+
+Requires PHP 7.4 and WordPress 7.1 or later, the first version where images can be marked as decorative.
+
+To build it from source instead, clone it inside `wp-content/plugins`, with Node 24:
 
 ```bash
 git clone https://github.com/tiagosoares94/a11y-block-checker.git
@@ -30,10 +43,6 @@ cd a11y-block-checker
 npm ci
 npm run build
 ```
-
-Then activate **A11y Block Checker** on the Plugins screen and open the **Accessibility** sidebar in the editor.
-
-Requires PHP 7.4 and WordPress 7.1 or later, the first version where images can be marked as decorative.
 
 ## Rules
 
@@ -56,6 +65,14 @@ Under **Settings > Accessibility Checker**, administrators can block publishing 
 - Drafts can always be saved, and posts already published or scheduled can always be updated.
 - Contributors can still submit a post for review. It is blocked when someone tries to publish it.
 - It applies to the block editor only: the REST API, WP-CLI and Quick Edit are not checked.
+
+## How it works
+
+- **Rules are plain functions.** Each one takes a block and returns its issues. A small engine flattens the block tree into reading order and runs every rule from the `a11yChecker.rules` filter, so rules have no UI code and are unit tested on their own.
+- **One store, many views.** Issues live in the `a11y-block-checker` data store, built on `@wordpress/data`. The sidebar, the pre-publish panel, the block outlines and the publishing lock all read from it.
+- **Contrast on real colors.** Colors are read from the blocks as the editor canvas renders them and converted to sRGB by painting them, so theme colors, inherited colors and formats such as `oklch()` are measured the same way.
+- **Publishing lock.** The block editor's own `lockPostSaving` is used only while a post is about to be published, so drafts can still be saved.
+- **Tested in a real editor.** Vitest covers the engine and every rule. Playwright runs end-to-end tests in `wp-env` on the oldest supported WordPress and on the latest one. PHP follows the WordPress Coding Standards.
 
 ## Extending
 
@@ -142,6 +159,14 @@ npm run i18n:build                      # After translating: generates the files
 ```
 
 Strings are extracted from `build/`, since WordPress finds script translations by the path of the compiled file.
+
+## Contributing
+
+Bug reports, new rules and translations are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Author
+
+Built by **Tiago Soares**, a WordPress developer focused on accessibility, performance and the block editor. More at [tiagosoares.dev](https://tiagosoares.dev).
 
 ## License
 
