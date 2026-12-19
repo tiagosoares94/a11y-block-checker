@@ -4,6 +4,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-19
+
 ### Added
 
 - Editor sidebar that lists issues by severity and selects the block behind each one.
@@ -30,3 +32,6 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Typing stays responsive in long posts with the sidebar open: links are parsed once per block change, and only changed issues render again.
+
+[Unreleased]: https://github.com/tiagosoares94/a11y-block-checker/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/tiagosoares94/a11y-block-checker/releases/tag/v0.1.0
