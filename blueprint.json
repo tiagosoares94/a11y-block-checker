@@ -1,0 +1,49 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "A11y Block Checker demo",
+		"description": "A draft full of accessibility issues to fix in the block editor.",
+		"author": "tiagosoares94"
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/wp-admin/post.php?post=1000&action=edit",
+	"login": true,
+	"steps": [
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "wordpress.org/themes",
+				"slug": "twentytwentyfive"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/tiagosoares94/a11y-block-checker",
+				"ref": "playground",
+				"refType": "branch"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "a11y-block-checker"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php if ( ! is_dir( '/wordpress/wp-content/mu-plugins' ) ) { mkdir( '/wordpress/wp-content/mu-plugins' ); }"
+		},
+		{
+			"step": "cp",
+			"fromPath": "/wordpress/wp-content/plugins/a11y-block-checker/playground/open-sidebar.php",
+			"toPath": "/wordpress/wp-content/mu-plugins/open-sidebar.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require WP_PLUGIN_DIR . '/a11y-block-checker/playground/demo-post.php';"
+		}
+	]
+}
