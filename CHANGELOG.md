@@ -21,6 +21,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Accessibility section in the pre-publish panel, open by default when there are errors.
 - Settings page, with an option to block publishing while a post has accessibility errors.
 - Brazilian Portuguese translation.
+- Live demo in WordPress Playground.
 
 ### Fixed
 

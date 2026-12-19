@@ -2,7 +2,11 @@
 
 Real-time accessibility feedback inside the block editor: catch missing alt text, broken heading structure and vague links before you hit Publish.
 
-> **Status:** early development. The six rules, the editor sidebar and the pre-publish checks are in place. A live demo is next.
+> **Status:** early development. The features below work, but there is no release yet.
+
+## Try it
+
+[Open the demo in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/tiagosoares94/a11y-block-checker/main/blueprint.json). It runs in the browser, with nothing to install, and opens a draft with an issue for each rule.
 
 ## How it works
 
@@ -106,6 +110,10 @@ npm run env start   # WordPress at http://localhost:8888 (admin / password)
 | `npm run lint:js`   | ESLint                     |
 | `npm run test:e2e`  | Playwright, against wp-env |
 | `composer lint`     | WordPress Coding Standards |
+
+### Playground demo
+
+`blueprint.json` sets up the demo and `playground/` holds its content. On every push to `main`, a workflow compiles the plugin and publishes it to the `playground` branch, where the blueprint installs it from.
 
 ### Translations
 
