@@ -1,33 +1,39 @@
 # A11y Block Checker
 
+[![CI](https://github.com/tiagosoares94/a11y-block-checker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tiagosoares94/a11y-block-checker/actions/workflows/ci.yml)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
+
 Real-time accessibility feedback inside the block editor: catch missing alt text, broken heading structure and vague links before you hit Publish.
 
-> **Status:** early development. The features below work, but there is no release yet.
+**[Try it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/tiagosoares94/a11y-block-checker/main/blueprint.json)**: the demo runs in WordPress Playground, with nothing to install, and opens a draft with an issue for each rule.
 
-## Try it
+![The block editor with the Accessibility sidebar open. It lists errors and warnings, and the blocks behind them are outlined in the post.](.github/assets/editor.png)
 
-[Open the demo in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/tiagosoares94/a11y-block-checker/main/blueprint.json). It runs in the browser, with nothing to install, and opens a draft with an issue for each rule.
+## Features
 
-## How it works
+- **Checks as you type.** Everything runs in the editor, with no external scan or service.
+- **Points to the block.** Choosing an issue in the sidebar selects its block. While the sidebar is open, blocks with issues are outlined: dashed for errors, dotted for warnings.
+- **Fixes in place.** Describe an image, mark it as decorative or remove an empty link right from the list.
+- **A last check before publishing.** The same list appears in the pre-publish panel, which opens by itself when there are errors. Publishing can also be [blocked](#blocking-publication).
+- **Covers synced patterns.** Their content is checked in reading order with the rest of the post. Its issues point to the pattern block and ask to edit the original pattern.
+- **Extensible.** Other plugins can [add rules](#adding-a-rule) and [read the issues](#reading-issues-from-another-plugin).
 
-Open the **Accessibility** sidebar in the editor to see every issue in the post, grouped into errors and warnings. The list updates as you edit, and choosing an issue selects its block. Images without alternative text can be described, or marked as decorative, right from the sidebar.
+Available in English and Brazilian Portuguese.
 
-While the sidebar is open, blocks with issues are outlined in the editor: dashed for errors, dotted for warnings. A selected block with issues also gets a toolbar button that opens the sidebar.
+## Installation
 
-The same list appears in the panel shown before publishing. It opens by itself when there are errors.
+There is no packaged release yet. To use the plugin now, build it from source inside `wp-content/plugins`, with Node 24:
 
-Content from synced patterns is checked too, in reading order. Since it cannot be edited from the post, its issues point to the pattern block and ask to edit the original pattern.
+```bash
+git clone https://github.com/tiagosoares94/a11y-block-checker.git
+cd a11y-block-checker
+npm ci
+npm run build
+```
 
-### Blocking publication
+Then activate **A11y Block Checker** on the Plugins screen and open the **Accessibility** sidebar in the editor.
 
-Under **Settings > Accessibility Checker**, administrators can block publishing while a post has errors. It is off by default.
-
-- Warnings never block.
-- Drafts can always be saved, and posts already published or scheduled can always be updated.
-- Contributors can still submit a post for review. It is blocked when someone tries to publish it.
-- It applies to the block editor only: the REST API, WP-CLI and Quick Edit are not checked.
-
-Requires WordPress 7.1 or later, the first version where images can be marked as decorative.
+Requires PHP 7.4 and WordPress 7.1 or later, the first version where images can be marked as decorative.
 
 ## Rules
 
@@ -42,7 +48,18 @@ Requires WordPress 7.1 or later, the first version where images can be marked as
 
 Contrast is measured on the colors the editor renders, so colors inherited from parent blocks or from the theme count too. Text needs 4.5:1, or 3:1 when large. Gradients and background images are skipped, since they have no single color to measure.
 
-## Adding a rule
+## Blocking publication
+
+Under **Settings > Accessibility Checker**, administrators can block publishing while a post has errors. It is off by default.
+
+- Warnings never block.
+- Drafts can always be saved, and posts already published or scheduled can always be updated.
+- Contributors can still submit a post for review. It is blocked when someone tries to publish it.
+- It applies to the block editor only: the REST API, WP-CLI and Quick Edit are not checked.
+
+## Extending
+
+### Adding a rule
 
 A rule is a function that receives a block and returns a list of issues. The optional second argument, `{ blocks, index, styles }`, holds every block in reading order, the position of the current one and, in the editor, the rendered colors and font of blocks with custom colors.
 
@@ -81,7 +98,7 @@ addFilter( 'a11yChecker.genericLinkTexts', 'my-plugin/spanish', ( texts ) => [
 ] );
 ```
 
-## Reading issues from another plugin
+### Reading issues from another plugin
 
 The issues of the current post live in the `a11y-block-checker` data store and stay up to date while editing.
 
