@@ -1,0 +1,43 @@
+name: Bug report
+description: Something is flagged wrongly, missed, or breaks the editor.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what the plugin did instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The blocks involved help the most. You can paste them from the Code editor.
+      placeholder: |
+        1. Add an Image block…
+        2. Open the Accessibility sidebar…
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      description: The rule involved, if any, such as `image-alt`.
+  - type: input
+    id: wordpress
+    attributes:
+      label: WordPress version
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin version
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: Theme
+      description: It matters for the color contrast rule.
