@@ -25,7 +25,7 @@ class Assets {
 	}
 
 	/**
-	 * Enqueues the editor script with the dependencies generated at build time.
+	 * Enqueues the editor script and styles.
 	 */
 	public function enqueue_editor_assets(): void {
 		$screen = get_current_screen();
@@ -35,7 +35,17 @@ class Assets {
 			return;
 		}
 
-		$asset_file = plugin_dir_path( PLUGIN_FILE ) . 'build/index.asset.php';
+		self::enqueue_entry( 'index', self::HANDLE );
+	}
+
+	/**
+	 * Enqueues a compiled script and its styles, with the dependencies generated at build time.
+	 *
+	 * @param string $entry  Name of the file in the build folder.
+	 * @param string $handle Script and style handle.
+	 */
+	public static function enqueue_entry( string $entry, string $handle ): void {
+		$asset_file = plugin_dir_path( PLUGIN_FILE ) . "build/{$entry}.asset.php";
 
 		// The build folder is not versioned, so it is missing on a fresh clone.
 		if ( ! is_readable( $asset_file ) ) {
@@ -45,26 +55,26 @@ class Assets {
 		$asset = require $asset_file;
 
 		wp_enqueue_script(
-			self::HANDLE,
-			plugins_url( 'build/index.js', PLUGIN_FILE ),
+			$handle,
+			plugins_url( "build/{$entry}.js", PLUGIN_FILE ),
 			$asset['dependencies'],
 			$asset['version'],
 			true
 		);
 
 		wp_set_script_translations(
-			self::HANDLE,
+			$handle,
 			'a11y-block-checker',
 			plugin_dir_path( PLUGIN_FILE ) . 'languages'
 		);
 
 		wp_enqueue_style(
-			self::HANDLE,
-			plugins_url( 'build/index.css', PLUGIN_FILE ),
+			$handle,
+			plugins_url( "build/{$entry}.css", PLUGIN_FILE ),
 			array( 'wp-components' ),
 			$asset['version']
 		);
-		wp_style_add_data( self::HANDLE, 'rtl', 'replace' );
+		wp_style_add_data( $handle, 'rtl', 'replace' );
 	}
 
 	/**

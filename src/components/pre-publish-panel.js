@@ -1,9 +1,11 @@
+import { Notice } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { PluginPrePublishPanel } from '@wordpress/editor';
 import { __, _n, sprintf } from '@wordpress/i18n';
 
 import useFixFocus from '../hooks/use-fix-focus';
 import { store } from '../store';
+import { isPublishingBlocked } from '../utils/publishing';
 import IssueList from './issue-list';
 
 /**
@@ -59,6 +61,7 @@ function getTitle( errors, warnings ) {
  */
 export default function PrePublishPanel() {
 	const issues = useSelect( ( select ) => select( store ).getIssues(), [] );
+	const isBlocked = useSelect( isPublishingBlocked, [] );
 	const { containerRef, onFixed } = useFixFocus( issues );
 
 	const errors = issues.filter( ( { severity } ) => severity === 'error' );
@@ -76,6 +79,14 @@ export default function PrePublishPanel() {
 				tabIndex={ -1 }
 				className="a11y-block-checker-pre-publish"
 			>
+				{ isBlocked && (
+					<Notice status="error" isDismissible={ false }>
+						{ __(
+							'Fix the accessibility errors to publish. You can still save a draft.',
+							'a11y-block-checker'
+						) }
+					</Notice>
+				) }
 				{ ! issues.length && (
 					<p>
 						{ __(

@@ -15,6 +15,7 @@ module.exports = [
 				'@wordpress/data',
 				'@wordpress/editor',
 				'@wordpress/element',
+				'@wordpress/notices',
 				'@wordpress/plugins',
 			],
 		},

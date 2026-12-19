@@ -19,6 +19,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Outlines on blocks with issues while the sidebar is open, and a toolbar button that opens it.
 - `a11y-block-checker` data store with the issues of the current post.
 - Accessibility section in the pre-publish panel, open by default when there are errors.
+- Settings page, with an option to block publishing while a post has accessibility errors.
 
 ### Fixed
 
