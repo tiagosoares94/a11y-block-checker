@@ -2,7 +2,7 @@
 
 Real-time accessibility feedback inside the block editor: catch missing alt text, broken heading structure and vague links before you hit Publish.
 
-> **Status:** early development. The six rules, the editor sidebar and the pre-publish checks are in place. Translations and a live demo are next.
+> **Status:** early development. The six rules, the editor sidebar and the pre-publish checks are in place. A live demo is next.
 
 ## How it works
 
@@ -106,6 +106,17 @@ npm run env start   # WordPress at http://localhost:8888 (admin / password)
 | `npm run lint:js`   | ESLint                     |
 | `npm run test:e2e`  | Playwright, against wp-env |
 | `composer lint`     | WordPress Coding Standards |
+
+### Translations
+
+The plugin ships in English and Brazilian Portuguese. Translations live in `languages/` as `.po` files, and the files WordPress loads are generated from them. Both commands need wp-env running.
+
+```bash
+npm run build && npm run i18n:extract   # After changing strings: updates the .pot and .po files
+npm run i18n:build                      # After translating: generates the files WordPress loads
+```
+
+Strings are extracted from `build/`, since WordPress finds script translations by the path of the compiled file.
 
 ## License
 
