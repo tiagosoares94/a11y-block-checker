@@ -1,0 +1,34 @@
+name: New rule
+description: Suggest a check the plugin does not make yet.
+labels: [enhancement, rule]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What it should catch
+      description: An example of content that should be flagged, and one that should not.
+    validations:
+      required: true
+  - type: input
+    id: wcag
+    attributes:
+      label: WCAG success criterion
+      description: Such as 1.1.1 Non-text Content, if it maps to one.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - error
+        - warning
+        - not sure
+  - type: dropdown
+    id: blocks
+    attributes:
+      label: Blocks
+      description: Which blocks it applies to.
+      multiple: true
+      options:
+        - Core blocks
+        - Third-party blocks
+        - Any block
