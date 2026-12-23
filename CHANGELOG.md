@@ -4,6 +4,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-22
+
+### Added
+
+- `readme.txt` for the WordPress.org plugin directory, included in the release zip.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added
@@ -33,5 +39,6 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Typing stays responsive in long posts with the sidebar open: links are parsed once per block change, and only changed issues render again.
 
-[Unreleased]: https://github.com/tiagosoares94/a11y-block-checker/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/tiagosoares94/a11y-block-checker/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/tiagosoares94/a11y-block-checker/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/tiagosoares94/a11y-block-checker/releases/tag/v0.1.0

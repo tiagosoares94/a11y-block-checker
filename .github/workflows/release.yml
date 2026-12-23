@@ -30,7 +30,7 @@ jobs:
       - name: Build the zip
         run: |
           mkdir -p package/a11y-block-checker
-          cp -r a11y-block-checker.php uninstall.php LICENSE README.md CHANGELOG.md includes build languages package/a11y-block-checker/
+          cp -r a11y-block-checker.php uninstall.php LICENSE readme.txt README.md CHANGELOG.md includes build languages package/a11y-block-checker/
           (cd package && zip -qr ../a11y-block-checker.zip a11y-block-checker)
       - name: Upload it to the release
         env:
