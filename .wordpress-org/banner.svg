@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1544 500">
+	<rect width="1544" height="500" fill="#1e3a8a"/>
+	<!-- The editor: content blocks with a check badge, as in the icon. -->
+	<g transform="translate(1004 70)">
+		<rect width="440" height="360" rx="24" fill="#ffffff" opacity="0.08"/>
+		<rect x="48" y="56" width="226" height="58" rx="14" fill="#ffffff"/>
+		<rect x="48" y="142" width="300" height="38" rx="12" fill="#ffffff" opacity="0.85"/>
+		<rect x="48" y="204" width="190" height="38" rx="12" fill="#ffffff" opacity="0.85"/>
+		<rect x="48" y="266" width="130" height="38" rx="12" fill="#ffffff" opacity="0.85"/>
+		<circle cx="322" cy="262" r="84" fill="#facc15" stroke="#1e3a8a" stroke-width="16"/>
+		<path d="M283 264l27 27 51-55" fill="none" stroke="#1e3a8a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+	</g>
+	<text x="100" y="228" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="92" font-weight="700">A11y Block Checker</text>
+	<text x="104" y="306" fill="#dbeafe" font-family="Helvetica, Arial, sans-serif" font-size="40">Accessibility feedback while you write,</text>
+	<text x="104" y="358" fill="#dbeafe" font-family="Helvetica, Arial, sans-serif" font-size="40">right next to the block.</text>
+</svg>

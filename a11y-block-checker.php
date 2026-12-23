@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       A11y Block Checker
  * Description:       Real-time accessibility feedback inside the block editor.
- * Version:           0.1.0
+ * Version:           1.0.0
  * Requires at least: 7.1
  * Requires PHP:      7.4
  * Author:            Tiago Soares
